@@ -32,6 +32,13 @@ class PostController extends Controller
     public function store(Request $request)
     {
         //
+        $data  = $request->validate([
+            'title' => 'required',
+        ]);
+
+        Post::create($data);
+
+        return redirect()->route('posts.index')->with('message', 'Post created!');
     }
 
     /**
@@ -64,5 +71,8 @@ class PostController extends Controller
     public function destroy(Post $post)
     {
         //
+        $post->delete();
+
+        return redirect()->route('posts.index')->with('message', 'Post deleted!');
     }
 }
